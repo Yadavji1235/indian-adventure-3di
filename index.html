@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0d1321" />
+  <title>OPEN WORLD – INDIAN ADVENTURE</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <!-- ANIMATED LOADING SCREEN -->
+  <div id="loading-screen" class="overlay-screen active">
+    <div class="menu-card animate-pop">
+      <div class="badge">INITIALIZING 3D WORLD</div>
+      <h1>OPEN WORLD<br /><span>INDIAN ADVENTURE</span></h1>
+      <p id="loading-text" class="subtitle">Building City, Airport, Interiors &amp; Himalayas...</p>
+      <div class="mission-progress-track" style="height:10px; margin:14px 0;">
+        <div id="loading-fill" class="mission-progress-fill" style="width:15%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN MENU -->
+  <div id="main-menu" class="overlay-screen">
+    <div class="menu-card animate-pop">
+      <div class="badge">ANDROID WEBGL 3D • 85 MISSIONS</div>
+      <h1>OPEN WORLD<br /><span>INDIAN ADVENTURE</span></h1>
+      <p class="subtitle">City, Airport, Hospital, Police, Village, Forest, River &amp; Himalayas</p>
+      <div class="menu-buttons">
+        <button id="btn-new-game" class="btn primary">NEW GAME</button>
+        <button id="btn-continue" class="btn success">CONTINUE</button>
+        <button id="btn-character" class="btn secondary">CHARACTER &amp; OUTFITS</button>
+        <button id="btn-achievements" class="btn secondary">ACHIEVEMENTS</button>
+        <button id="btn-settings" class="btn secondary">SETTINGS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHARACTER CUSTOMIZATION -->
+  <div id="character-menu" class="overlay-screen">
+    <div class="menu-card wide animate-pop">
+      <h2>CHARACTER &amp; CUSTOMIZATION</h2>
+      <div class="char-grid four">
+        <button class="char-card active" data-char="0"><div class="char-swatch" style="background:#e86a17;"></div><strong>Aarav</strong><small>Explorer</small></button>
+        <button class="char-card" data-char="1"><div class="char-swatch" style="background:#2185d0;"></div><strong>Meera</strong><small>Racer</small></button>
+        <button class="char-card" data-char="2"><div class="char-swatch" style="background:#21ba45;"></div><strong>Vikram</strong><small>Ranger</small></button>
+        <button class="char-card" data-char="3"><div class="char-swatch" style="background:#d63031;"></div><strong>Priya</strong><small>Pilot</small></button>
+      </div>
+      <p id="char-bio" class="bio-text">Aarav Sharma — Balanced agility and stamina for city &amp; Himalayan exploration.</p>
+
+      <div class="setting-row"><label>Outfit</label>
+        <div class="segmented" id="outfit-select">
+          <button data-outfit="0" class="active">Saffron</button>
+          <button data-outfit="1">Jacket</button>
+          <button data-outfit="2">Ranger</button>
+          <button data-outfit="3">Racer</button>
+          <button data-outfit="4">Sherwani</button>
+        </div>
+      </div>
+      <div class="setting-row"><label>Hairstyle</label>
+        <div class="segmented" id="hair-select">
+          <button data-hair="0" class="active">Short</button>
+          <button data-hair="1">Spiky</button>
+          <button data-hair="2">Bun</button>
+          <button data-hair="3">Long</button>
+        </div>
+      </div>
+      <div class="setting-row"><label>Shoes</label>
+        <div class="segmented" id="shoe-select">
+          <button data-shoe="0" class="active">Black</button>
+          <button data-shoe="1">White</button>
+          <button data-shoe="2">Tan</button>
+          <button data-shoe="3">Crimson</button>
+        </div>
+      </div>
+      <div class="setting-row"><label>Backpack</label>
+        <div class="segmented" id="pack-select">
+          <button data-pack="0">None</button>
+          <button data-pack="1" class="active">Explorer</button>
+          <button data-pack="2">Olive</button>
+          <button data-pack="3">Tech</button>
+        </div>
+      </div>
+      <button id="btn-char-back" class="btn secondary">BACK</button>
+    </div>
+  </div>
+
+  <!-- SETTINGS MENU -->
+  <div id="settings-menu" class="overlay-screen">
+    <div class="menu-card wide animate-pop">
+      <h2>SETTINGS</h2>
+      <div class="setting-row">
+        <label>Graphics Quality (Adaptive Android)</label>
+        <div class="segmented" id="graphics-presets">
+          <button data-q="low">Low</button>
+          <button data-q="medium" class="active">Medium</button>
+          <button data-q="high">High</button>
+          <button data-q="ultra">Ultra</button>
+        </div>
+      </div>
+      <div class="setting-row"><label>Master Volume <span id="val-master">80%</span></label><input type="range" id="vol-master" min="0" max="100" value="80" /></div>
+      <div class="setting-row"><label>Music Volume <span id="val-music">65%</span></label><input type="range" id="vol-music" min="0" max="100" value="65" /></div>
+      <div class="setting-row"><label>SFX &amp; Engine <span id="val-sfx">85%</span></label><input type="range" id="vol-sfx" min="0" max="100" value="85" /></div>
+      <div class="setting-row">
+        <label>Weather</label>
+        <div class="segmented" id="weather-select">
+          <button data-w="clear" class="active">Clear</button>
+          <button data-w="cloudy">Cloudy</button>
+          <button data-w="rain">Monsoon</button>
+          <button data-w="storm">Storm</button>
+          <button data-w="mist">Mist</button>
+        </div>
+      </div>
+      <div class="segmented" style="margin-bottom:12px;">
+        <button id="btn-toggle-autoweather" class="active">Auto Weather: ON</button>
+        <button id="btn-toggle-fps">FPS Monitor: OFF</button>
+      </div>
+      <button id="btn-settings-back" class="btn secondary">BACK</button>
+    </div>
+  </div>
+
+  <!-- GAMEPLAY HUD -->
+  <div id="hud" class="hidden">
+    <div id="touch-look-pad"></div>
+
+    <div class="hud-stats glass-panel">
+      <div class="stat-bar"><span class="stat-label hp-lbl">HP</span><div class="bar-track"><div id="hp-fill" class="bar-fill hp"></div></div></div>
+      <div class="stat-bar"><span class="stat-label sp-lbl">SP</span><div class="bar-track"><div id="sp-fill" class="bar-fill sp"></div></div></div>
+      <div class="currency-row">
+        <span id="currency-text">₹ 2,000</span>
+        <span id="wanted-stars" class="wanted-stars"></span>
+        <span id="time-text">09:30</span>
+      </div>
+      <div id="fps-badge" class="fps-badge hidden">FPS: 60</div>
+    </div>
+
+    <div class="hud-mission glass-panel" id="mission-tracker">
+      <div class="mission-header">
+        <span id="mission-type-badge" class="mission-type-badge">STORY</span>
+        <span id="mission-reward-badge" class="mission-reward-badge">₹ 500</span>
+      </div>
+      <div id="mission-title">Loading Mission...</div>
+      <div class="mission-meta-row">
+        <span id="mission-distance">--</span>
+        <span id="mission-step">0 / 0</span>
+      </div>
+      <div class="mission-progress-track"><div id="mission-progress-fill" class="mission-progress-fill"></div></div>
+    </div>
+
+    <div class="hud-top-right">
+      <div class="hud-mini-btns">
+        <button id="btn-pause" class="mini-btn">PAUSE</button>
+        <button id="btn-map" class="mini-btn">MAP</button>
+        <button id="btn-inv" class="mini-btn">INV</button>
+        <button id="btn-cam" class="mini-btn">CAM</button>
+        <button id="btn-save" class="mini-btn">SAVE</button>
+      </div>
+      <canvas id="minimap" width="130" height="130"></canvas>
+    </div>
+
+    <div id="mission-complete-banner" class="mission-complete-banner hidden">
+      <div class="mc-tag">MISSION ACCOMPLISHED</div>
+      <div id="mc-title" class="mc-title">Gateway City Tour</div>
+      <div class="mc-footer">
+        <span id="mc-reward" class="mc-reward">+₹ 500</span>
+        <span id="mc-count" class="mc-count">1 / 30 Completed</span>
+      </div>
+    </div>
+
+    <!-- CINEMATIC LETTERBOX & FLASH -->
+    <div id="cutscene-letterbox-top" class="letterbox top hidden"></div>
+    <div id="cutscene-letterbox-bot" class="letterbox bot hidden"></div>
+    <div id="mission-flash" class="mission-flash hidden"></div>
+
+    <!-- STORY CUTSCENE DIALOGUE BAR -->
+    <div id="cutscene-bar" class="cutscene-bar glass-panel hidden">
+      <div id="cutscene-speaker" class="cutscene-speaker">Aarav</div>
+      <div id="cutscene-text" class="cutscene-text">Welcome to India!</div>
+      <div class="cutscene-actions">
+        <button id="btn-cutscene-skip" class="mini-btn">SKIP</button>
+        <button id="btn-cutscene-next" class="mini-btn" style="background:#f57c00;">NEXT &gt;</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <div id="speedometer" class="vehicle-dash glass-panel hidden">
+      <div class="dash-top">
+        <span id="dash-veh-name">VEHICLE</span>
+        <span id="dash-gear" class="dash-gear">N</span>
+      </div>
+      <div id="dash-speed" class="dash-speed">0 <span>km/h</span></div>
+      <div class="dash-rpm-track"><div id="dash-rpm-fill" class="dash-rpm-fill"></div></div>
+    </div>
+
+    <button id="btn-interact" class="interact-btn hidden">INTERACT</button>
+
+    <div id="onfoot-controls">
+      <div id="joystick-zone"><div id="joystick-bg"><div id="joystick-handle"></div></div></div>
+      <div class="action-buttons">
+        <button id="btn-crouch" class="touch-btn small">CROUCH</button>
+        <button id="btn-sprint" class="touch-btn med">SPRINT</button>
+        <button id="btn-jump" class="touch-btn big">JUMP</button>
+      </div>
+    </div>
+
+
+    <div id="heli-controls" class="hidden">
+      <div class="steer-buttons">
+        <button id="btn-heli-left" class="touch-btn med">&lt; LEFT</button>
+        <button id="btn-heli-right" class="touch-btn med">RIGHT &gt;</button>
+        <button id="btn-heli-down" class="touch-btn med danger">DOWN</button>
+        <button id="btn-heli-up" class="touch-btn big go">UP</button>
+      </div>
+      <div class="pedal-buttons">
+        <button id="btn-heli-exit" class="touch-btn small warn">EXIT</button>
+        <button id="btn-heli-back" class="touch-btn med danger">BACK</button>
+        <button id="btn-heli-fwd" class="touch-btn big go">FLY</button>
+      </div>
+    </div>
+    <div id="vehicle-controls" class="hidden">
+      <div class="steer-buttons">
+        <button id="btn-steer-left" class="touch-btn med">&lt; LEFT</button>
+        <button id="btn-steer-right" class="touch-btn med">RIGHT &gt;</button>
+      </div>
+      <div class="pedal-buttons">
+        <button id="btn-horn" class="touch-btn small">HORN</button>
+        <button id="btn-exit-vehicle" class="touch-btn small warn">EXIT</button>
+        <button id="btn-brake" class="touch-btn med danger">BRAKE</button>
+        <button id="btn-gas" class="touch-btn big go">GAS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAUSE MODAL -->
+  <div id="pause-modal" class="overlay-screen">
+    <div class="menu-card animate-pop">
+      <h2>PAUSED</h2>
+      <div class="menu-buttons">
+        <button id="btn-resume" class="btn primary">RESUME</button>
+        <button id="btn-pause-ach" class="btn secondary">ACHIEVEMENTS</button>
+        <button id="btn-pause-settings" class="btn secondary">SETTINGS</button>
+        <button id="btn-pause-save" class="btn success">SAVE PROGRESS</button>
+        <button id="btn-main-menu" class="btn danger">MAIN MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE WORLD MAP & MISSIONS -->
+  <div id="map-modal" class="overlay-screen">
+    <div class="menu-card wide animate-pop">
+      <h2>INTERACTIVE WORLD MAP &amp; MISSIONS</h2>
+      <p id="discovered-count" class="map-legend">Discovered: 1 / 17 Locations</p>
+      <canvas id="world-map-canvas" width="480" height="220" class="world-map-canvas"></canvas>
+      <div id="mission-list" class="mission-list" style="max-height:28vh;"></div>
+      <button id="btn-map-close" class="btn secondary">CLOSE</button>
+    </div>
+  </div>
+
+  <!-- INVENTORY MODAL -->
+  <div id="inventory-modal" class="overlay-screen">
+    <div class="menu-card wide animate-pop">
+      <h2>INVENTORY &amp; COLLECTIBLES</h2>
+      <div id="inventory-list" class="mission-list"></div>
+      <button id="btn-inv-close" class="btn secondary">CLOSE</button>
+    </div>
+  </div>
+
+  <!-- ACHIEVEMENTS MODAL -->
+  <div id="achievements-modal" class="overlay-screen">
+    <div class="menu-card wide animate-pop">
+      <h2>ACHIEVEMENTS</h2>
+      <div id="achievements-list" class="mission-list"></div>
+      <button id="btn-ach-close" class="btn secondary">CLOSE</button>
+    </div>
+  </div>
+
+  <!-- SHOP & DHABA MODAL -->
+  <div id="shop-modal" class="overlay-screen">
+    <div class="menu-card animate-pop">
+      <h2>BAZAAR &amp; DHABA COUNTER</h2>
+      <div class="menu-buttons">
+        <button class="btn success" data-buy="chai">Masala Chai — Full HP &amp; Stamina (₹80)</button>
+        <button class="btn primary" data-buy="thali">Highway Thali Meal — Add to Inventory (₹150)</button>
+        <button class="btn primary" data-buy="medkit">Ayurvedic Medkit (+50 HP) (₹250)</button>
+        <button class="btn secondary" data-buy="outfit_racer">Unlock Crimson Racer Outfit (₹600)</button>
+        <button class="btn secondary" data-buy="outfit_sherwani">Unlock Golden Sherwani (₹1,200)</button>
+      </div>
+      <button id="btn-shop-close" class="btn secondary" style="margin-top:12px;">CLOSE</button>
+    </div>
+  </div>
+
+  <!-- GARAGE CUSTOMIZATION MODAL -->
+  <div id="garage-modal" class="overlay-screen">
+    <div class="menu-card wide animate-pop">
+      <h2>HIGHWAY AUTO GARAGE &amp; CUSTOMIZATION</h2>
+      <div class="setting-row"><label>Paint Color</label>
+        <div class="segmented" id="garage-paints">
+          <button data-paint="0xd63031" class="active">Red</button>
+          <button data-paint="0x00a8ff">Blue</button>
+          <button data-paint="0xf1c40f">Gold</button>
+          <button data-paint="0x2ecc71">Emerald</button>
+          <button data-paint="0x22272e">Obsidian</button>
+        </div>
+      </div>
+      <div class="setting-row"><label>Wheel Style</label>
+        <div class="segmented" id="garage-wheels">
+          <button data-wheel="0" class="active">Standard</button>
+          <button data-wheel="1">Sport Gold</button>
+          <button data-wheel="2">Off-Road</button>
+        </div>
+      </div>
+      <div class="segmented" style="margin-bottom:10px;">
+        <button id="upg-engine">Turbo Engine (₹400)</button>
+        <button id="upg-susp">Sport Grip (₹350)</button>
+        <button id="upg-brakes">ABS Brakes (₹300)</button>
+      </div>
+      <div class="garage-grid">
+        <button class="btn primary" data-spawn="car">Hatchback Car</button>
+        <button class="btn secondary" data-spawn="bike">Cruiser Bike</button>
+        <button class="btn success" data-spawn="auto">Auto-Rickshaw</button>
+        <button class="btn primary" data-spawn="sports">Agni GT Sports (₹1,500)</button>
+        <button class="btn success" data-spawn="bus">Metro Bus (₹1,800)</button>
+        <button class="btn primary" data-spawn="truck">Cargo Truck (₹2,000)</button>
+        <button class="btn secondary" data-spawn="tractor">Tractor (₹900)</button>
+      </div>
+      <button id="btn-garage-close" class="btn secondary" style="margin-top:12px;">CLOSE</button>
+    </div>
+  </div>
+
+  <!-- PUZZLE MODAL -->
+  <div id="puzzle-modal" class="overlay-screen">
+    <div class="menu-card animate-pop">
+      <h2>ANCIENT RIDDLE</h2>
+      <p id="puzzle-question" class="bio-text"></p>
+      <div id="puzzle-options" class="menu-buttons"></div>
+    </div>
+  </div>
+
+  <!-- GAME OVER MODAL -->
+  <div id="gameover-modal" class="overlay-screen">
+    <div class="menu-card animate-pop">
+      <h2 style="color:#ff5252;">GAME OVER</h2>
+      <p class="bio-text">You ran out of health. Respawn at your last safe checkpoint!</p>
+      <button id="btn-respawn" class="btn primary">RESPAWN</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
