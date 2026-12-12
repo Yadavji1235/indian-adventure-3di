@@ -6,11 +6,11 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#0d1321" />
   <title>OPEN WORLD – INDIAN ADVENTURE</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="./css/style.css" />
   <script type="importmap">
     {
       "imports": {
-        "three": "https://unpkg.com/three@0.170.0/build/three.module.js"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
       }
     }
   </script>
@@ -356,6 +356,18 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js"></script>
+    <script>
+    window.__gameBooted = false;
+    setTimeout(function () {
+      if (!window.__gameBooted) {
+        var lt = document.getElementById('loading-text');
+        if (lt && lt.textContent.indexOf('Error') === -1) {
+          lt.style.color = '#ffab40';
+          lt.textContent = 'Still loading Three.js/WebGL... Check internet connection & Android Chrome WebGL support.';
+        }
+      }
+    }, 8000);
+  </script>
+  <script type="module" src="./js/main.js"></script>
 </body>
 </html>

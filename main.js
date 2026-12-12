@@ -68,6 +68,7 @@ let lowFpsStreak = 0;
       i++;
     } else {
       clearInterval(iv);
+      window.__gameBooted = true;
       document.getElementById('loading-screen').classList.remove('active');
       document.getElementById('main-menu').classList.add('active');
     }
